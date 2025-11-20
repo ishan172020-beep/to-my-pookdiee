@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Pookie 💖</title>
+<style>
+body {
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background: linear-gradient(135deg, #ffb6c1, #ffc0cb, #ff69b4);
+  text-align: center;
+  padding: 50px;
+  color: #fff;
+  overflow-x: hidden;
+  position: relative;
+}
+h1 { font-size: 38px; margin-bottom: 20px; }
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  font-size: 18px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  background: #ff3388;
+  color: white;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  position: relative;
+}
+button:hover { background: #ff66aa; }
+#message { font-size: 22px; margin-top: 20px; min-height: 40px; }
+#hug { font-size: 60px; display: none; margin-top: 20px; }
+img { width: 220px; margin-top: 20px; display: none; border-radius: 15px; }
+.confetti, .heart, .kiss { position: absolute; pointer-events: none; border-radius: 50%; }
+.confetti { width: 10px; height: 10px; animation: fall 3s linear infinite; }
+@keyframes fall { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(800px) rotate(360deg); } }
+.heart { width: 20px; height: 20px; background: pink; transform: rotate(45deg); animation: float 4s linear infinite; }
+.heart:before, .heart:after { content: ""; position: absolute; width: 20px; height: 20px; background: pink; border-radius: 50%; }
+.heart:before { top: -10px; left: 0; } .heart:after { left: 10px; top: 0; }
+@keyframes float { 0% { transform: translateY(0) rotate(0deg); opacity:1; } 100% { transform: translateY(-600px) rotate(360deg); opacity:0; } }
+.kiss { width:20px;height:20px;background:red;border-radius:50%;animation:float 2s linear forwards;}
+.bubble {
+  position:absolute; padding:10px 15px; border-radius:15px; background:#ff66aa; color:white; font-size:16px;
+  animation: floatbubble 3s ease forwards;
+}
+@keyframes floatbubble { 0% {opacity:0; transform:translateY(20px);} 10% {opacity:1;} 100% {opacity:translateY(-200px); opacity:0;} }
+</style>
+</head>
+<body>
+
+<h1 id="title">R you still mad/angry/sad? 😢💖</h1>
+<img id="cuteGif" src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif">
+
+<div id="buttons">
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+</div>
+
+<div id="message"></div>
+<div id="hug">🫂</div>
+
+<audio id="clickSound" src="https://www.soundjay.com/button/beep-07.wav"></audio>
+<audio id="bgMusic" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" loop autoplay></audio>
+
+<script>
+// Variables
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const message = document.getElementById('message');
+const hug = document.getElementById('hug');
+const cuteGif = document.getElementById('cuteGif');
+const clickSound = document.getElementById('clickSound');
+
+// GIFs
+const catGifs = [
+"https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif",
+"https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif",
+"https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif",
+"https://media.giphy.com/media/13borq7Zo2kulO/giphy.gif",
+"https://media.giphy.com/media/12PA1eI8FBqEBa/giphy.gif",
+"https://media.giphy.com/media/v6aOjy0Qo1fIA/giphy.gif"
+];
+
+const messages = [
+"Avshuu, you’re my sunshine 🥰💖",
+"Bilotii, I missed your smile ❤️💞",
+"ML, you’re my everything 🥹🫶🏻",
+"My pretty little babyy, you’re the best thing in my life 💖💖",
+"Pookdiee, don’t stay mad, please 😘💓",
+"You make me so happy my love 😍💞",
+"Every day with you is special 💕💗"
+];
+
+let msgIndex = 0;
+
+// --- Functions ---
+function typeMessage(text,index=0){
+  if(index<text.length){
+    message.innerText+=text.charAt(index);
+    setTimeout(()=>typeMessage(text,index+1),50);
+  }
+}
+
+function createConfetti(count=20){
+  for(let i=0;i<count;i++){
+    const confetti=document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left=Math.random()*window.innerWidth+'px';
+    confetti.style.background=`hsl(${Math.random()*360},100%,75%)`;
+    document.body.appendChild(confetti);
+    setTimeout(()=>confetti.remove(),3000);
+  }
+}
+
+function createHearts(count=15){
+  for(let i=0;i<count;i++){
+    const heart=document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left=Math.random()*window.innerWidth+'px';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+  }
+}
+
+function randomGif(){
+  const gif = catGifs[Math.floor(Math.random()*catGifs.length)];
+  cuteGif.src = gif;
+  cuteGif.style.display='block';
+}
+
+function showBubble(text){
+  const bubble = document.createElement('div');
+  bubble.classList.add('bubble');
+  bubble.innerText = text;
+  bubble.style.left = Math.random()*(window.innerWidth-150)+'px';
+  bubble.style.top = Math.random()*window.innerHeight*0.6+'px';
+  document.body.appendChild(bubble);
+  setTimeout(()=>bubble.remove(),3000);
+}
+
+function emojiRain(count=30){
+  const emojis = ["💖","❤️","💞","💓","💗","💕","💋"];
+  for(let i=0;i<count;i++){
+    const e = document.createElement('div');
+    e.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+    e.style.position='absolute';
+    e.style.left = Math.random()*window.innerWidth+'px';
+    e.style.top = '-50px';
+    e.style.fontSize = Math.random()*24+16+'px';
+    document.body.appendChild(e);
+    let fall = setInterval(()=>{
+      let top = parseFloat(e.style.top);
+      if(top>window.innerHeight){e.remove(); clearInterval(fall);}
+      e.style.top = top+5+'px';
+    },20);
+  }
+}
+
+// --- Button interactions ---
+yesBtn.addEventListener('mouseover', ()=>{
+  const x = Math.random()*(window.innerWidth-100);
+  const y = Math.random()*(window.innerHeight-100);
+  yesBtn.style.position='absolute';
+  yesBtn.style.left = x+'px';
+  yesBtn.style.top = y+'px';
+});
+
+yesBtn.addEventListener('click', ()=>{
+  clickSound.play();
+  message.innerText="";
+  typeMessage("Nooo, you’re not mad 😘💖",0);
+  createHearts(20); createConfetti(20); emojiRain(20);
+  randomGif(); showBubble(messages[msgIndex]);
+  msgIndex=(msgIndex+1)%messages.length;
+});
+
+noBtn.addEventListener('click', ()=>{
+  clickSound.play();
+  message.innerText="";
+  typeMessage("maarii bayrii cho tu huhhh mwaahh 🥹💖",0);
+  hug.style.display='block';
+  createHearts(25); createConfetti(25); emojiRain(25);
+  randomGif(); showBubble(messages[msgIndex]);
+  msgIndex=(msgIndex+1)%messages.length;
+});
+
+// Mini interactive hearts on screen click
+document.body.addEventListener('click', (e)=>{
+  if(e.target.tagName!=='BUTTON'){
+    const miniHeart=document.createElement('div');
+    miniHeart.classList.add('heart');
+    miniHeart.style.left=e.clientX+'px';
+    miniHeart.style.top=e.clientY+'px';
+    miniHeart.style.width='15px'; miniHeart.style.height='15px';
+    document.body.appendChild(miniHeart);
+    setTimeout(()=>miniHeart.remove(),2000);
+  }
+});
+
+// Surprise GIF popups every 5-7 seconds
+setInterval(randomGif,5000);
+
+// Random floating message bubbles
+setInterval(()=>showBubble(messages[Math.floor(Math.random()*messages.length)]),4000);
+
+</script>
+
+</body>
+</html>
